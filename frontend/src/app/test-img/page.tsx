@@ -1,6 +1,10 @@
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 
 export default function TestImg() {
+  if (process.env.NODE_ENV === 'production') {
+    notFound();
+  }
   const url = 'http://localhost:5000/uploads/1778480163588-972910066.jpeg';
   return (
     <div>

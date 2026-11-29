@@ -50,7 +50,8 @@ export default function Sidebar() {
     { href: "/write",     icon: <PenLine size={18} />, label: "Write Entry" },
     { href: "/timeline",  icon: <CalendarDays size={18} />, label: "Timeline" },
     { href: "/calendar",  icon: <Calendar size={18} />, label: "Calendar", desktopOnly: true },
-    { href: "/explore",   icon: <Globe size={18} />, label: "Explore" },
+    // Hidden until Community Feed launches
+    // { href: "/explore",   icon: <Globe size={18} />, label: "Explore" },
     { href: "/challenges", icon: <Trophy size={18} />, label: "Challenges", desktopOnly: true },
     { href: "/badges",    icon: <Medal size={18} />, label: "Badges", desktopOnly: true },
     { href: "/settings",  icon: <Settings size={18} />, label: "Settings" },

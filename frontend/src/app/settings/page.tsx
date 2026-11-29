@@ -403,12 +403,14 @@ export default function SettingsPage() {
         <div className={`glass-card ${styles.section}`}>
           <h2 className={styles.sectionTitle}>Data & Activity</h2>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-            View your saved posts, download a copy of your journal reflections or print them as a keepsake book.
+            Download a copy of your journal reflections or print them as a keepsake book.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            {/* Hidden until Community Feed launches
             <button onClick={() => router.push("/saved")} className="btn btn-primary" style={{ gap: '8px' }}>
               <Bookmark size={18} /> View Saved Posts
             </button>
+            */}
             <button onClick={handleExportJSON} className="btn btn-secondary" style={{ gap: '8px' }}>
               <Download size={18} /> Export JSON Data
             </button>

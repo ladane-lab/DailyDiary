@@ -50,8 +50,13 @@ function decrypt(encryptedText: string, ivHex: string): string {
   }
 }
 
+const EXPLORE_ENABLED = process.env.ENABLE_EXPLORE_FEED === 'true';
+
 // GET /api/entries/public/:id - Single public entry (unauthenticated, for OG tags)
 router.get('/:id', validateParams(idParamSchema), async (req: Request, res: Response) => {
+  if (!EXPLORE_ENABLED) {
+    return res.status(404).json({ error: 'Entry not found' });
+  }
   try {
     const entry = await prisma.entry.findUnique({
       where: { id: req.params.id as string },

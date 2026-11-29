@@ -186,8 +186,8 @@ export default function SavedPostsPage() {
               <div className={styles.emptyState}>
                 <div className={styles.emptyIcon}>🔖</div>
                 <h2>No saved posts yet</h2>
-                <p>When you bookmark a public reflection in the Explore feed, it will appear here.</p>
-                <button onClick={() => router.push("/explore")} className={styles.postBtn} style={{ marginTop: '1rem' }}>Discover Posts</button>
+                <p>Bookmarked community reflections will appear here once the Community Feed launches.</p>
+                <button onClick={() => router.push("/dashboard")} className={styles.postBtn} style={{ marginTop: '1rem' }}>Back to Dashboard</button>
               </div>
             ) : (
               <div className={styles.feedContainer}>

@@ -3,7 +3,12 @@ import { EntryRepository } from '@/repositories/EntryRepository';
 import { CryptoService } from '@/services/CryptoService';
 import { verifyToken } from '@/lib/authMiddleware';
 
+const EXPLORE_ENABLED = process.env.ENABLE_EXPLORE_FEED === 'true';
+
 export async function GET(req: NextRequest) {
+  if (!EXPLORE_ENABLED) {
+    return NextResponse.json({ error: 'Feed is currently unavailable' }, { status: 404 });
+  }
   try {
     // Require Authentication
     const user = await verifyToken(req);

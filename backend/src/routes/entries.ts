@@ -233,8 +233,13 @@ router.post('/', authenticate, validateBody(entryCreateSchema), async (req: Auth
   }
 });
 
+const EXPLORE_ENABLED = process.env.ENABLE_EXPLORE_FEED === 'true';
+
 // GET /api/entries/feed (and legacy /api/entries/public) - Authenticated feed with ranking algorithm
 const handleFeed = async (req: AuthRequest, res: Response) => {
+  if (!EXPLORE_ENABLED) {
+    return res.status(404).json({ error: 'Explore feed is currently unavailable' });
+  }
   // Query params are pre-validated and coerced to numbers by validateQuery(paginationQuerySchema)
   const pageNum = (req.query as any).page as number;
   const take = (req.query as any).limit as number;
@@ -384,6 +389,9 @@ router.get('/public', authenticate, validateQuery(paginationQuerySchema), handle
 
 // GET /api/entries/my-public - Current user's public posts with full social data
 router.get('/my-public', authenticate, async (req: AuthRequest, res: Response) => {
+  if (!EXPLORE_ENABLED) {
+    return res.status(404).json({ error: 'Explore feed is currently unavailable' });
+  }
   const userId = req.user!.uid;
   const { page = '1', limit = '20' } = req.query;
   const pageNum = parseInt(page as string);
