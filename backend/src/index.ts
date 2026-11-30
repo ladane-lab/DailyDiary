@@ -88,7 +88,7 @@ app.use(configureCors);
 
 // Enforce global request payload size limit (1MB for json)
 app.use(limitPayloadSize);
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 
 app.use(compression());
 

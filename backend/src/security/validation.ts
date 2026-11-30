@@ -31,26 +31,26 @@ export const userSyncSchema = z.object({
 
 // Entry creation schema
 export const entryCreateSchema = z.object({
-  body: z.string().max(100000, { message: 'Entry content is too long' }).optional().default(''),
+  body: z.string().optional().default(''),
   templateId: z.string().uuid().optional().nullable(),
   theme: z.string().max(30).default('marble'),
   isPublic: z.boolean().default(false),
   images: z.array(z.union([z.string(), z.object({ url: z.string() })])).optional().default([]),
   responses: z.array(z.object({
     fieldLabel: z.string().max(100),
-    value: z.string().max(1000)
+    value: z.string()
   })).optional().default([]),
 });
 
 // Entry update schema
 export const entryUpdateSchema = z.object({
-  body: z.string().max(100000).optional(),
+  body: z.string().optional(),
   theme: z.string().max(30).optional(),
   isPublic: z.boolean().optional(),
   images: z.array(z.union([z.string(), z.object({ url: z.string() })])).optional(),
   responses: z.array(z.object({
     fieldLabel: z.string().max(100),
-    value: z.string().max(1000)
+    value: z.string()
   })).optional(),
 });
 
